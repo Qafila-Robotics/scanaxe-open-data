@@ -24,8 +24,8 @@ Wikidata queries, and any multi-country extract (`scripts/osm_extract.py`, `EXCL
 
 ## Checks and manifest
 
-Before any data commit (the **world**/**commit-run** and **uk-new** workflows; `data/people/` and its
-workflow are deliberately not covered), `scripts/check_data.py` checks each new file against the one
+Before a data commit on the **world**/**commit-run** path, and in **uk-new** once its workflow
+step lands (`data/people/` and its workflow are deliberately not covered), `scripts/check_data.py` checks each new file against the one
 it replaces and fails the run on: a changed header, a row count more than 30% up or down (derived
 `data/new/` files are exempt from the count check, their size swings by design), any Iran or Cuba
 row, or a personal-looking column (email, phone, address, coordinates, officer, ...). It then
