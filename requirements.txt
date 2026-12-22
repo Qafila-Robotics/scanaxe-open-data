@@ -1,0 +1,21 @@
+# Pinned with hashes for what scripts/osm_extract.py imports (osmium, and
+# reverse_geocoder, which needs scipy/numpy although its metadata does not say so).
+# Installed with `pip install --require-hashes --no-deps -r requirements.txt`:
+# osmium's `requests` dependency is not imported by any script here, so it is
+# deliberately not installed. Hashes cover the Linux x86-64 wheels for
+# Python 3.12-3.14 (the Actions runner) and the reverse_geocoder source archive;
+# regenerate from PyPI when bumping a version.
+numpy==2.5.5 \
+    --hash=sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507 \
+    --hash=sha256:824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4 \
+    --hash=sha256:c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe
+osmium==4.3.2 \
+    --hash=sha256:604a3145aa755790b91e3eefac7ddbb74d31f188fddbbbb988877cba50e88eb7 \
+    --hash=sha256:bb60311add237264e104ea7766a93fecbfb2062038b39297fcbe97a67e531053 \
+    --hash=sha256:97e6f18590966fa40a476ea957f050b3e3946e7e9e251e579fdd584b44be06d3
+reverse_geocoder==1.5.1 \
+    --hash=sha256:2a2e781b5f69376d922b78fe8978f1350c84fce0ddb07e02c834ecf98b57c75c
+scipy==1.18.1 \
+    --hash=sha256:f55fa87b6c612ecd6b058f167c53231b1d14e412efe361d3d6e38b3631c73218 \
+    --hash=sha256:fdaf5ea890a6183d0565f51a61799d67081bd5b1cf03c5f4b3fd3732108625c9 \
+    --hash=sha256:ac0333bdf38309aa3dcbe7e3fa7ea29e7a2c37c6ea306a757b700ded8e4596ad
