@@ -22,6 +22,30 @@ The OpenStreetMap files are a derived database under the ODbL. Keep the credit
 Iran (IR) and Cuba (CU) are not published, for sanctions: they are left out of `countries.tsv`, the
 Wikidata queries, and any multi-country extract (`scripts/osm_extract.py`, `EXCLUDED`).
 
+## Checks and manifest
+
+Before any data commit (the **world**/**commit-run** and **uk-new** workflows; `data/people/` and its
+workflow are deliberately not covered), `scripts/check_data.py` checks each new file against the one
+it replaces and fails the run on: a changed header, a row count more than 30% up or down (derived
+`data/new/` files are exempt from the count check, their size swings by design), any Iran or Cuba
+row, or a personal-looking column (email, phone, address, coordinates, officer, ...). It then
+writes `data/manifest.json`: the run date and, per file, its path, row count, sha256 and source.
+Entries for datasets a run did not touch are kept, so the manifest starts with the next run and
+fills in as each dataset refreshes. Tests: `python3 scripts/test_check_data.py`.
+
+Python packages are pinned with hashes in `requirements.txt` and installed with
+`pip install --require-hashes --no-deps -r requirements.txt`. Workflow dispatch inputs reach shell
+steps only through `env:` variables, never inline.
+
+## Proposal: large files as Release assets (not done)
+
+`data/world/` is most of this repository's size and every refresh rewrites it in Git history.
+Proposal for a later change: publish each run's data files as GitHub Release assets (one release per
+run, `data/manifest.json` in the repo pointing at the asset names and sha256 values), and keep only
+the manifest, scripts and queries in Git. That keeps clones small and makes each run downloadable as
+one bundle, at the cost of raw-file URLs changing to release-asset URLs, so ScanAxe's import docs
+would need updating in the same change. Nothing has been moved yet.
+
 ## Refresh
 
 Actions → **world** → Run workflow (optionally `only` with a few codes from `countries.tsv`). Each country's
